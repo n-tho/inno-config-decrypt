@@ -165,7 +165,13 @@
         const pbxPwHex = pbxPwMatch[1];
         const keyHex = keyMatch[1];
 
-        const key1 = makeKey("admin", deviceType);
+        let key1;
+
+        if (deviceType === "ipapp") {
+          key1 = makeKey("admin", "pwd");
+        } else {
+          key1 = makeKey("admin", deviceType);
+        }
         const pbxPw = rc4DecryptHex(pbxPwHex, key1);
         const key2 = makePBXKey(pbxPw);
         const pbxKey = rc4DecryptHex(keyHex, key2);

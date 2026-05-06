@@ -2,20 +2,20 @@
 
 This is a 100% client-side HTML+JavaScript tool to analyze and decrypt Innovaphone **standard** configuration files.
 
-## 🚀 Features
+## Features
 
 - Parses Innovaphone config files locally in the browser
 - Decrypts system VARS and object passwords
 - Live search to filter any result
 - Export result to CSV or JSON
 
-## 🛡 Security
+## Security
 
 - No data leaves your browser
 - All processing is done locally
 - Safe to use offline
 
-## 📥 Usage
+## Usage
 
 1. Open `index.html` in a browser (Chrome/Firefox/Edge)
 2. Click **“Upload Configuration File”** and select a **standard** configuration file
@@ -28,7 +28,8 @@ This is a 100% client-side HTML+JavaScript tool to analyze and decrypt Innovapho
      - User passwords (`pwd=...`)
 4. Filter results using the **search bar**
 5. Export results using **CSV** or **JSON** buttons
-# 🔐 Innovaphone Password Decryption Process
+
+# Innovaphone Password Decryption Process
 
 This document describes the technical steps used to decrypt passwords in Innovaphone PBX configuration files.
 
@@ -36,7 +37,7 @@ The configuration format stores various secrets (e.g., PBX password, user passwo
 
 ---
 
-## 🧩 Step-by-Step Decryption Flow
+## Step-by-Step Decryption Flow
 
 ### 1. **Extract the Encrypted PBX Password**
 
@@ -61,6 +62,7 @@ key = pad("admin", 16) + pad(device_type, 16)
 
 - `pad(value, 16)` fills the string with Null to reach 16 bytes.
 - `device_type` is typically extracted from the config header (e.g., `"ip411"`).
+- for the `ipapp` the password `pwd` is used.
 
 Use this key to RC4-decrypt `PBX0/PWD`.
 
@@ -117,17 +119,17 @@ Use this to decrypt each user password (`pwd="..."`) using RC4.
 
 ---
 
-## 📌 Summary of Decryption Keys
+## Summary of Decryption Keys
 
-| Target           | Key Source                                | Key Format                      |
-|------------------|--------------------------------------------|----------------------------------|
-| PBX0/PWD         | `"admin"` + `device_type`                  | 32 bytes (2× padded 16-byte)     |
-| PBX master key   | decrypted PBX0/PWD                         | 16 bytes padded                  |
-| User passwords   | decrypted PBX master key                   | 16 bytes padded                  |
+| Target         | Key Source                    | Key Format                    |
+| -------------- | ----------------------------- | ----------------------------- |
+| PBX0/PWD       | `"admin"` + `device_type` | 32 bytes (2× padded 16-byte) |
+| PBX master key | decrypted PBX0/PWD            | 16 bytes padded               |
+| User passwords | decrypted PBX master key      | 16 bytes padded               |
 
 ---
 
-## 🔐 Notes
+## Notes
 
 - If `pwd="000000...0000"` (all zeroes), it's a placeholder and should be treated as `(empty / dummy)`
 - Some entries may have no password at all – skip those
@@ -135,11 +137,11 @@ Use this to decrypt each user password (`pwd="..."`) using RC4.
 
 ---
 
-## 🧪 Based On
+## Based On
 
-Documentation:  
+Documentation:
 [Innovaphone Wiki: Howto Encrypt or Decrypt PBX user passwords](https://wiki.innovaphone.com/index.php?title=Howto:Encrypt_or_Decrypt_PBX_user_passwords)
 
-## 📄 License
+## License
 
 MIT License – Free for personal or professional use.
